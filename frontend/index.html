@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaf Disease Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="#home"><span class="brand-mark">L</span><span>LeafAI</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#predict">Predict</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <span class="eyebrow">Machine Learning for Agriculture</span>
+                <h1>Leaf Disease Prediction <em>Using Machine Learning</em></h1>
+                <p>An intelligent system that uses Machine Learning to identify plant leaf diseases from images.</p>
+                <a class="primary-button" href="#predict">Predict Disease <span>&#8594;</span></a>
+            </div>
+            <div class="hero-visual">
+                <div class="leaf-circle">
+                    <img src="/sample-image" alt="Plant leaf image" onerror="this.style.display='none'">
+                </div>
+                <div class="stat-card"><strong>81.68%</strong><span>Test accuracy</span></div>
+            </div>
+        </section>
+
+        <section class="predict-section" id="predict">
+            <div class="section-heading">
+                <span class="eyebrow">Disease Recognition</span>
+                <h2>Analyze a Leaf Image</h2>
+                <p>Upload a clear photo of a plant leaf to receive a prediction.</p>
+            </div>
+
+            <div class="prediction-card">
+                <div class="upload-panel" id="uploadPanel">
+                    <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+                    <div class="upload-empty" id="uploadEmpty">
+                        <div class="upload-icon">&#8679;</div>
+                        <h3>Upload leaf image</h3>
+                        <p>JPG, JPEG or PNG · Maximum 16 MB</p>
+                        <button class="secondary-button" type="button" id="chooseButton">Choose Image</button>
+                    </div>
+                    <div class="preview-wrap" id="previewWrap" hidden>
+                        <img id="imagePreview" alt="Uploaded leaf preview">
+                        <button class="remove-button" type="button" id="removeButton" aria-label="Remove image">&times;</button>
+                    </div>
+                </div>
+
+                <div class="result-panel">
+                    <div id="resultEmpty" class="result-empty">
+                        <div class="leaf-symbol">&#127807;</div>
+                        <h3>Prediction result</h3>
+                        <p>Your disease name and confidence will appear here.</p>
+                    </div>
+                    <div id="resultContent" class="result-content" hidden>
+                        <span class="result-label">Predicted disease</span>
+                        <h3 id="diseaseName"></h3>
+                        <div class="confidence-row"><span>Confidence</span><strong id="confidenceValue"></strong></div>
+                        <div class="confidence-track"><div id="confidenceBar"></div></div>
+                        <h4>Top 5 probabilities</h4>
+                        <div id="probabilityList" class="probability-list"></div>
+                        <button class="secondary-button full-button" type="button" id="uploadAnother">Upload Another Image</button>
+                    </div>
+                    <button class="primary-button predict-button" type="button" id="predictButton" disabled>Predict Disease</button>
+                </div>
+            </div>
+            <p class="error-message" id="errorMessage" role="alert"></p>
+        </section>
+
+        <section class="about-section" id="about">
+            <div class="section-heading">
+                <span class="eyebrow">About the Project</span>
+                <h2>Plant health, made measurable</h2>
+            </div>
+            <div class="about-grid">
+                <article class="about-card"><strong>38</strong><h3>Disease Classes</h3><p>The PlantVillage dataset is represented across 38 disease classes.</p></article>
+                <article class="about-card"><strong>14</strong><h3>Crop Types</h3><p>The data covers 14 crop types and their healthy or diseased leaves.</p></article>
+                <article class="about-card"><strong>16</strong><h3>Image Features</h3><p>Color, grayscale, texture, edge, and ratio features are extracted from each image.</p></article>
+                <article class="about-card"><strong>SMOTE + RF</strong><h3>Random Forest</h3><p>The main model uses SMOTE with a Random Forest classifier.</p></article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <a class="brand footer-brand" href="#home"><span class="brand-mark">L</span><span>LeafAI</span></a>
+            <p>Leaf Disease Prediction Using Machine Learning</p>
+        </div>
+        <p>&copy; 2026 Machine Learning Project</p>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

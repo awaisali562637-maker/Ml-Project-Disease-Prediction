@@ -1,0 +1,8 @@
+Model,Accuracy,Macro Precision,Macro Recall,Macro F1
+SMOTE Random Forest,0.816284,0.752592,0.768705,0.759323
+Tuned Random Forest,0.799337,0.73706,0.75452,0.743148
+KNN,0.7805,0.722,0.701,0.7067
+Logistic Regression,0.6796,0.6038,0.6762,0.6225
+Decision Tree,0.6468,0.5704,0.5643,0.5669
+Gaussian Naive Bayes,0.4245,0.3833,0.4029,0.3538
+Baseline,0.1014,0.0027,0.0263,0.0048
